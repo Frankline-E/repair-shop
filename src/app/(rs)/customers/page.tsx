@@ -2,7 +2,9 @@ import React from 'react';
 
 const CustomersPage = () => {
   return (
-    <div>Customers Page</div>
+    <div className='animate-appear'>
+      <h1>Customers Page</h1>
+    </div>
   );
 };
 

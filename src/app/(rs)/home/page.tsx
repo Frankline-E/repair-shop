@@ -2,7 +2,9 @@ import React from 'react';
 
 const HomePage = () => {
   return (
-    <div>HomePage</div>
+    <div className='animate-appear'>
+      <h1>Home Page</h1>
+    </div>
   );
 };
 
