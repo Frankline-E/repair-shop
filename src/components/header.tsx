@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { HomeIcon, File, UsersRound } from 'lucide-react';
 
 import { NavButton } from './nav-button';
+import { ModeToggle } from './toggle-theme-mode';
 
 
 export const Header = () => {
@@ -20,12 +21,14 @@ export const Header = () => {
           <NavButton href='/customers' label='Customers' icon={ UsersRound } className='text-2xl' /> */}
           <Link href='/tickets' title='Tickets' className='flex items-center justify-between space-x-0.5 group'>
             <File className='p-1 h-7.5 w-7.5 sm:h-8 sm:w-8 rounded-full cursor-pointer hover:bg-gray-700/10 transition duration-500 ease-in-out' />
-            <span className='hidden sm:block text-xl text-gray-700/50 group-hover:text-neutral-950 transition duration-500 ease-in-out'>Tickets</span>
+            <span className='hidden sm:block text-xl text-neutral-900/50 group-hover:text-neutral-950 dark:text-neutral-200/50 dark:group-hover:!text-neutral-200 transition duration-500 ease-in-out'>Tickets</span>
           </Link>
           <Link href='/customers' title='Customers' className='flex items-center justify-between space-x-0.5 group'>
             <UsersRound className='p-1 h-7.5 w-7.5 sm:h-8 sm:w-8 rounded-full cursor-pointer hover:bg-gray-700/10 transition duration-500 ease-in-out' />
-            <span className='hidden sm:block text-xl text-gray-700/50 group-hover:text-neutral-950 transition duration-500 ease-in-out'>Customers</span>
+            <span className='hidden sm:block text-xl text-neutral-900/50 group-hover:text-neutral-950 dark:text-neutral-200/50 dark:group-hover:!text-neutral-200 transition duration-500 ease-in-out'>Customers</span>
           </Link>
+
+          <ModeToggle />
         </div>
       </div>
     </header>
