@@ -53,6 +53,16 @@
       transform: translateY(-20px);
     }
   }
+  --animate-goback: goback 2s ease-in-out infinite;
+  @keyframes goback {
+    0%,
+    100% {
+      transform: translateX(2px);
+    }
+    50% {
+      transform: translateX(-5px);
+    }
+  }
   --animate-slide: slide 750ms ease-in-out;
   @keyframes slide {
     from {

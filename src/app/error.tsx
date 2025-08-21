@@ -1,0 +1,33 @@
+'use client';
+
+import { useEffect } from 'react';
+import * as Sentry from '@sentry/nextjs';
+
+type ErrorProps = {
+  error: Error & { digest?: string };
+  reset: () => void;
+};
+
+const Error = ({ error, reset,}: ErrorProps) => {
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error('Client:', error);
+    Sentry.captureException(error);
+  }, [error]);
+ 
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+        }
+      >
+        Try again
+      </button>
+    </div>
+  );
+};
+
+export default Error;
