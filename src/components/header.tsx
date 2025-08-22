@@ -1,9 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import { HomeIcon, File, UsersRound } from 'lucide-react';
+import { HomeIcon, File, UsersRound, LogOut } from 'lucide-react';
+import { LogoutLink } from '@kinde-oss/kinde-auth-nextjs/components';
 
 import { NavButton } from './nav-button';
 import { ModeToggle } from './toggle-theme-mode';
+import { Button } from '@/components/ui/button';
 
 
 export const Header = () => {
@@ -29,6 +31,11 @@ export const Header = () => {
           </Link>
 
           <ModeToggle />
+          <Button variant='ghost' size='icon' asChild aria-label='LogOut' title='LogOut' className=''>
+            <LogoutLink>
+              <LogOut className='h-5 w-5 rounded-full' /> Logout
+            </LogoutLink>
+          </Button>
         </div>
       </div>
     </header>
