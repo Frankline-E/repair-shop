@@ -3,6 +3,7 @@
 import Head from "next/head";
 import * as Sentry from "@sentry/nextjs";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 class SentryExampleFrontendError extends Error {
   constructor(message: string | undefined) {
@@ -40,9 +41,9 @@ export default function Page() {
         </h1>
 
         <p className="description">
-          Click the button below, and view the sample error on the Sentry <a target="_blank" href="https://ekanix-technologies.sentry.io/issues/?project=4509880252170240">Issues Page</a>.
-          For more details about setting up Sentry, <a target="_blank"
-           href="https://docs.sentry.io/platforms/javascript/guides/nextjs/">read our docs</a>.
+          Click the button below, and view the sample error on the Sentry <Link target="_blank" href="https://ekanix-technologies.sentry.io/issues/?project=4509880252170240">Issues Page</Link>.
+          For more details about setting up Sentry, <Link target="_blank"
+           href="https://docs.sentry.io/platforms/javascript/guides/nextjs/">read our docs</Link>.
         </p>
 
         <button
