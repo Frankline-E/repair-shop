@@ -3,6 +3,7 @@ import * as Sentry from '@sentry/nextjs';
 import { InfoDialog } from '@/components/info-dialog';
 import { getTicket } from '@/lib/queries/ticket.queries/get-ticket';
 import { getCustomer } from '@/lib/queries/customer.queries/get-customer';
+import { TicketForm } from '../_components/ticket-form';
 
 
 type TicketFormPageProps = {
@@ -23,6 +24,7 @@ const TicketFormPage = async({ searchParams }: TicketFormPageProps) => {
 
       // Return ticket form.
       console.log(customer)
+      return <TicketForm customer={customer} />
     };
     // Edit Ticket Form
     if(ticketId) {
@@ -34,6 +36,7 @@ const TicketFormPage = async({ searchParams }: TicketFormPageProps) => {
       // Return Ticket Form
       console.log('TICKET: ', ticket);
       console.log('CUSTOMER: ', customer);
+      return <TicketForm customer={customer} ticket={ticket} />
     }
   } catch (error) {
     Sentry.captureException(error);
