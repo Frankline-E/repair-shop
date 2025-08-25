@@ -2,6 +2,7 @@ import * as Sentry from '@sentry/nextjs';
 
 import { InfoDialog } from '@/components/info-dialog';
 import { getCustomer } from '@/lib/queries/customer.queries/get-customer';
+import { CustomerForm }from '../_components/customer-form';
 
 
 type CustomerFormProps = {
@@ -20,9 +21,11 @@ const CustomerFormPage = async({ searchParams }: CustomerFormProps) => {
       if(!customer) return <InfoDialog message={`Customer ID # "${customerId}" not found.`} />
       console.log(customer);
       // Put Customer Form Component.
+      return <CustomerForm customer={ customer } />
     } else {
       // New Customer Form Component.
       console.log('New Customer')
+      return <CustomerForm />
     }
   } catch (error) {
     Sentry.captureException(error);
