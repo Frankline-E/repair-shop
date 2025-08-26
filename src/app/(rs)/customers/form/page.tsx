@@ -19,16 +19,17 @@ const CustomerFormPage = async({ searchParams }: CustomerFormProps) => {
       const customer = await getCustomer(customerId);
 
       if(!customer) return <InfoDialog message={`Customer ID # "${customerId}" not found.`} />
-      console.log(customer);
+      //console.log(customer);
       // Put Customer Form Component.
       return <CustomerForm customer={ customer } />
     } else {
       // New Customer Form Component.
-      console.log('New Customer')
+      //console.log('New Customer')
       return <CustomerForm />
     }
   } catch (error) {
     Sentry.captureException(error);
+    //console.error('ERROR:: ', error);
     if(error instanceof Error) throw error;
   }
 };
