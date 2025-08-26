@@ -3,6 +3,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useKindeBrowserClient } from '@kinde-oss/kinde-auth-nextjs'
 
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { InputWithLabel } from '@/components/inputs/input-with-label';
 import { SelectWithLabel } from '@/components/inputs/select-with-label';
 import { TextareaWithLabel } from '@/components/inputs/textarea-with-label';
+import { CheckboxWithLabel } from '@/components/inputs/checkbox-with-label';
 
 import { insertCustomerSchema, type InsertCustomerSchemaType, type SelectCustomerSchemaType } from '@/zod-schemas/customer.schema';
 
@@ -21,6 +23,13 @@ type CustomaFormProps = {
 };
 
 const  CustomerForm = ({ customer }: CustomaFormProps) => {
+  const { getPermission, getPermissions, isLoading } = useKindeBrowserClient();
+
+  const isManager = !isLoading && getPermission('manager')?.isGranted;
+  // Alternatively!
+  // const permObj = getPermissions()
+  // const isAuthorized = !isLoading && permObj.permissions.some(perm => perm === 'manager' || perm === 'admin');
+
   const defaultValues: InsertCustomerSchemaType = {
     //id: customer?.id || 0, 
     id: customer?.id,
@@ -34,6 +43,7 @@ const  CustomerForm = ({ customer }: CustomaFormProps) => {
     phone:        customer?.phone ?? '',
     email:        customer?.email ?? '',
     notes:        customer?.notes ?? '',
+    active:       customer?.active ?? true,
   };
 
   const form = useForm<InsertCustomerSchemaType>({
@@ -50,7 +60,7 @@ const  CustomerForm = ({ customer }: CustomaFormProps) => {
     <div className='flex flex-col gap-1 sm:px-8'>
       <div className='mb-10 md:mb-20'>
         <h2 className='text-2xl font-bold'>
-          { customer?.id ? 'Edit' : 'New' } Customer Form
+          { customer?.id ? 'Edit' : 'New' } Customer {customer?.id ? `"${customer?.id}"` : 'Form'}
         </h2>
       </div>
       <Form {...form}>
@@ -68,6 +78,9 @@ const  CustomerForm = ({ customer }: CustomaFormProps) => {
             <InputWithLabel<InsertCustomerSchemaType> fieldTitle='Email' nameInSchema='email' className=''/>
             <InputWithLabel<InsertCustomerSchemaType> fieldTitle='Phone' nameInSchema='phone'className='' />
             <TextareaWithLabel<InsertCustomerSchemaType> fieldTitle='Notes' nameInSchema='notes' className='h-40 resize-none' />
+            {isLoading ? <p>Loading...</p> : isManager && customer?.id ? (
+              <CheckboxWithLabel<InsertCustomerSchemaType> fieldTitle='Active' nameInSchema='active' message='Yes' />
+            ) : null}
             <div className='flex gap-2'>
               <Button type='submit' variant='default' title='Save' className='w-3/4 md:w-5/6'>Save</Button>
               <Button type='button' variant='destructive' title='Reset' onClick={() => form.reset(defaultValues)} className=''>Reset</Button>

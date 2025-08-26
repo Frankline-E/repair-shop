@@ -6,7 +6,13 @@ import { CustomerForm }from '../_components/customer-form';
 
 
 type CustomerFormProps = {
- searchParams: Promise<{[key: string]: string | undefined}>;
+  searchParams: Promise<{[key: string]: string | undefined}>;
+};
+
+export const generateMetadata = async({ searchParams }: CustomerFormProps) => {
+  const { customerId } = await searchParams;
+  if(!customerId) return { title: 'New Customer' };
+  return { title: `Edit Customer "${customerId}"` };
 };
 
 const CustomerFormPage = async({ searchParams }: CustomerFormProps) => {

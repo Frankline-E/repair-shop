@@ -10,10 +10,11 @@ type CheckboxProps<S> = {
   fieldTitle: string,
   nameInSchema: keyof S & string;
   message: string,
+  disabled?: boolean,
   className?: string,
 };
 
-const CheckboxWithLabel = <S, >({fieldTitle, nameInSchema, message, className}: CheckboxProps<S>) => {
+const CheckboxWithLabel = <S, >({fieldTitle, nameInSchema, message, disabled=false, className}: CheckboxProps<S>) => {
   const form = useFormContext();
 
   return (
@@ -30,6 +31,7 @@ const CheckboxWithLabel = <S, >({fieldTitle, nameInSchema, message, className}: 
                 { ...field }
                 checked={field.value}
                 onCheckedChange={field.onChange}
+                disabled={disabled}
                 className={` ${className}`} 
               />
             </FormControl>

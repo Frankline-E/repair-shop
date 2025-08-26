@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 
 type TemplateProps = {
@@ -13,4 +13,4 @@ const Template = ({ children }: TemplateProps) => {
   );
 };
 
-export default Template
+export default Template;
