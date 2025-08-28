@@ -54,7 +54,7 @@ const TicketForm = ({ customer, ticket, techs, isEditable=true }: TicketFormType
 
   const { 
     execute: executeSave, 
-    isExecuting: isSaving, 
+    isPending: isSaving, 
     result: saveResult, 
     reset: resetSaveAction
   } = useAction(saveTicketAction, { onSuccess: (response) => handleOnCreateSuccess(response), onError: (error) => handleOnCreateError(error) });
