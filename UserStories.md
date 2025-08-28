@@ -1,5 +1,6 @@
 User Stories for Repair Shop App
 
+
 1. [ ] Replace current sticky note system
 2. [X] Add a public facing page with basic contact info
 3. [X] Add a passwordless employee login to the app
@@ -15,8 +16,8 @@ User Stories for Repair Shop App
 13. [X] Users can have Employee, Manager, or Admin permissions
 14. [ ] All users can create and view tickets
 15. [ ] All users can create, edit and view customers
-16. [ ] Employees can only edit their assigned tickets
-17. [ ] Managers and Admins can view, edit, and delete all tickets
+16. [X] Employees can only edit their assigned tickets
+17. [X] Managers and Admins can view, edit, and delete all tickets
 18. [ ] Desktop mode is most important but the app should be usable on tablet devices as well.
 19. [X] Light / Dark mode option requested by employees
 20. [ ] Expects quick support if anything goes wrong with the app

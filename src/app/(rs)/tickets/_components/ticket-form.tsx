@@ -1,7 +1,8 @@
 'use client';
 
-
+import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
+import { useAction } from 'next-safe-action/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Form } from '@/components/ui/form';
@@ -14,6 +15,12 @@ import { TextareaWithLabel } from '@/components/inputs/textarea-with-label';
 import { insertCustomerSchema, type InsertCustomerSchemaType, type SelectCustomerSchemaType } from "@/zod-schemas/customer.schema";
 import { insertTicketSchema, type InsertTicketSchemaType, type SelectTicketSchemaType } from '@/zod-schemas/ticket.schema';
 import { CheckboxWithLabel } from '@/components/inputs/checkbox-with-label';
+
+import { saveTicketAction } from '@/app/actions/ticket.actions/create-ticket-action/save-ticket-action';
+import { DisplayServerActionResponse } from '@/components/display-server-action-response';
+import { createTicket } from '@/app/actions/ticket.actions/create-ticket-action';
+import { LoaderCircle } from 'lucide-react';
+// import { useAction } from '@/hooks/use-action.hook';
 
 
 type Tech = {
@@ -29,7 +36,7 @@ type TicketFormType = {
 };
 
 const TicketForm = ({ customer, ticket, techs, isEditable=true }: TicketFormType) => {
-  const isManager = Array.isArray(techs)
+  const isManager = Array.isArray(techs);
   const defaultValues: InsertTicketSchemaType = {
     id:           ticket?.id ?? '(New)',
     customerId:   ticket?.customerId ?? customer.id,
@@ -45,12 +52,34 @@ const TicketForm = ({ customer, ticket, techs, isEditable=true }: TicketFormType
     defaultValues,
   });
 
+  const { 
+    execute: executeSave, 
+    isExecuting: isSaving, 
+    result: saveResult, 
+    reset: resetSaveAction
+  } = useAction(saveTicketAction, { onSuccess: (response) => handleOnCreateSuccess(response), onError: (error) => handleOnCreateError(error) });
+
+  const handleOnCreateSuccess = ({ data }: {data: {message: string}}) => {
+    //console.log('CREATE_RESPONSE: ', data);
+    // toast user
+    if(data?.message) toast.success(data.message);
+    // toast.success(`Ticket ${data.id } created successfully.`)
+  };
+
+  const handleOnCreateError = (error: any) => {
+    console.log('CREATE_RESPONSE_ERROR: ', error);
+    // toast user
+    // toast.error(error);
+  };
+
   const handleFormSubmit = async(data: InsertTicketSchemaType) => {
     console.log(data);
+    executeSave(data);
   };
 
   return (
     <div className='flex flex-col gap-1 sm:px-8'>
+      <DisplayServerActionResponse result={saveResult} />
       <div className='mb-10 md:mb-20'>
         <h2 className='text-2xl font-bold'>
           {/* {ticket?.id ? 'Edit' : 'New'} Ticket { ticket?.id ? `"${ticket?.id}"` : 'Form' } */}
@@ -86,8 +115,14 @@ const TicketForm = ({ customer, ticket, techs, isEditable=true }: TicketFormType
             <TextareaWithLabel<InsertTicketSchemaType> fieldTitle='Description' nameInSchema='description' disabled={!isEditable} className='h-80 sm:h-96 resize-none' />
             {isEditable ? (
               <div className='flex gap-2'>
-                <Button type='submit' variant='default' title='Save' className='w-3/4 md:w-5/6'>Save</Button>
-                <Button type='button' variant='destructive' title='Reset' onClick={() => form.reset(defaultValues)} className='ml-auto'>Reset</Button>
+                <Button type='submit' variant='default' title='Save' disabled={isSaving} className='w-3/4 md:w-5/6'>
+                  {isSaving ? (
+                    <>
+                      <LoaderCircle className='animate-spin' /> Saving...
+                    </>
+                  ): 'Save'}
+                </Button>
+                <Button type='button' variant='destructive' title='Reset' onClick={() => { form.reset(defaultValues); resetSaveAction(); }} className='ml-auto'>Reset</Button>
               </div>
             ) : null}
           </div>

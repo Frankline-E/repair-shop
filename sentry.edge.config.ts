@@ -8,7 +8,7 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   // dsn: "https://db756f737d383e419f9a76fe4db0d108@o4509880249090048.ingest.us.sentry.io/4509880252170240",
   dsn: process.env.NEXT_PUBLIC_SENTRY_DNS,
-
+  ignoreErrors: [/^NEXT_REDIRECT$/],
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
 

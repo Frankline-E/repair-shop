@@ -4,6 +4,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useKindeBrowserClient } from '@kinde-oss/kinde-auth-nextjs'
+import { toast } from 'sonner';
 
 import { Form } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,11 @@ import { CheckboxWithLabel } from '@/components/inputs/checkbox-with-label';
 import { insertCustomerSchema, type InsertCustomerSchemaType, type SelectCustomerSchemaType } from '@/zod-schemas/customer.schema';
 
 import { STATES } from '@/constants/states-array';
+
+// import { useAction } from 'next-safe-action/hooks'
+import { useAction } from '@/hooks/use-action.hook';
+import { createCustomer } from '@/app/actions/customer.actions/create-customer-action';
+import { DisplayServerActionResponse } from '@/components/display-server-action-response';
 
 
 type CustomaFormProps = {
@@ -52,12 +58,37 @@ const  CustomerForm = ({ customer }: CustomaFormProps) => {
     defaultValues,
   });
 
+  const { execute: executeCreate, isLoading: isCreating, error: createError, fieldErrors: createFieldErrors, data: createResult } = useAction(createCustomer, { onSuccess: (data) => handleOnCreateSuccess(data), onError: (error) => handleOnCreateError(error) })
+
+
+  const result = {
+    data: {
+      message: createResult ? `Customer ${createResult.firstName} ${createResult.lastName} created successfully.` : undefined,
+    },
+    serverError: createError ? createError : undefined,
+    validationErrors: createFieldErrors ? createFieldErrors : undefined,
+  };
+
+  const handleOnCreateSuccess = (data: SelectCustomerSchemaType) => {
+    // toast user
+    toast.success(`Customer ${data.firstName } ${data.lastName} created successfully.`)
+    // console.log('CREATE_RESPONSE: ', data);
+  };
+
+  const handleOnCreateError = (error: string) => {
+    // toast user
+    toast.error(error);
+    // console.log('CREATE_RESPONSE_ERROR: ', error);
+  };
+
   const handleFormSubmit = async(data: InsertCustomerSchemaType) => {
-    console.log(data);
+    // console.log(data);
+    executeCreate(data);
   };
 
   return (
     <div className='flex flex-col gap-1 sm:px-8'>
+      <DisplayServerActionResponse result={result} />
       <div className='mb-10 md:mb-20'>
         <h2 className='text-2xl font-bold'>
           { customer?.id ? 'Edit' : 'New' } Customer {customer?.id ? `"${customer?.id}"` : 'Form'}
@@ -82,7 +113,7 @@ const  CustomerForm = ({ customer }: CustomaFormProps) => {
               <CheckboxWithLabel<InsertCustomerSchemaType> fieldTitle='Active' nameInSchema='active' message='Yes' />
             ) : null}
             <div className='flex gap-2'>
-              <Button type='submit' variant='default' title='Save' className='w-3/4 md:w-5/6'>Save</Button>
+              <Button type='submit' variant='default' title='Save' disabled={ isCreating } className='w-3/4 md:w-5/6'>Save</Button>
               <Button type='button' variant='destructive' title='Reset' onClick={() => form.reset(defaultValues)} className=''>Reset</Button>
             </div>
           </div>
