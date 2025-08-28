@@ -12,15 +12,15 @@ import { InputWithLabel } from '@/components/inputs/input-with-label';
 import { SelectWithLabel } from '@/components/inputs/select-with-label';
 import { TextareaWithLabel } from '@/components/inputs/textarea-with-label';
 
-import { insertCustomerSchema, type InsertCustomerSchemaType, type SelectCustomerSchemaType } from "@/zod-schemas/customer.schema";
+import { type SelectCustomerSchemaType } from "@/zod-schemas/customer.schema";
 import { insertTicketSchema, type InsertTicketSchemaType, type SelectTicketSchemaType } from '@/zod-schemas/ticket.schema';
 import { CheckboxWithLabel } from '@/components/inputs/checkbox-with-label';
 
 import { saveTicketAction } from '@/app/actions/ticket.actions/create-ticket-action/save-ticket-action';
 import { DisplayServerActionResponse } from '@/components/display-server-action-response';
-import { createTicket } from '@/app/actions/ticket.actions/create-ticket-action';
-import { LoaderCircle } from 'lucide-react';
+// import { createTicket } from '@/app/actions/ticket.actions/create-ticket-action';
 // import { useAction } from '@/hooks/use-action.hook';
+import { LoaderCircle } from 'lucide-react';
 
 
 type Tech = {
@@ -66,17 +66,18 @@ const TicketForm = ({ customer, ticket, techs, isEditable=true }: TicketFormType
     // toast.success(`Ticket ${data.id } created successfully.`)
   };
 
-  const handleOnCreateError = (error: any) => {
-    console.log('CREATE_RESPONSE_ERROR: ', error);
+  const handleOnCreateError = (error: unknown) => {
+    // console.log('CREATE_RESPONSE_ERROR: ', error);
     // toast user
-    // toast.error(error);
+    if(error) toast.error('Something went wrong.');
   };
 
   const handleFormSubmit = async(data: InsertTicketSchemaType) => {
-    console.log(data);
+    // console.log(data);
+    resetSaveAction();
     executeSave(data);
   };
-
+  // console.log('SAVE_RESULT:: ', saveResult);
   return (
     <div className='flex flex-col gap-1 sm:px-8'>
       <DisplayServerActionResponse result={saveResult} />

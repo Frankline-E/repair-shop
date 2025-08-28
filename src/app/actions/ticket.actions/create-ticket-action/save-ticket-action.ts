@@ -21,7 +21,7 @@ export const saveTicketAction = actionClient
     const isAuth = await isAuthenticated();
 
     if(!isAuth) return redirect('/login');
-
+    
     // New Ticket
     if(ticket.id === '(New)') {
       const result = await db.insert(tickets).values({
