@@ -1,6 +1,9 @@
 import React from 'react';
-import { CustomerSearch } from './_components/customer-search';
+import * as Sentry from '@sentry/nextjs';
+
 import { getCustomerSearchResults } from '@/lib/queries/customer.queries/get-customer-search-results';
+import { CustomerSearch } from '@/app/(rs)/customers/_components/customer-search';
+import { CustomerTable } from '@/app/(rs)/customers/_components/customer-table';
 
 
 export const metadata = {
@@ -15,13 +18,14 @@ const CustomersPage = async({searchParams}: CustomersPageProps) => {
   const { searchTerm } = await searchParams;
 
   if(!searchTerm) return <CustomerSearch />;
-  // Query database
-  const results = await getCustomerSearchResults(searchTerm)
+  const span = Sentry.startInactiveSpan({name: 'getCustomerSearchResults-2'})
+  const results = await getCustomerSearchResults(searchTerm);
+  span.end();
   // Return results
   return (
     <div className='animate-appear'>
       <CustomerSearch />
-      <p>{ JSON.stringify(results) }</p>
+      {results.length ? <CustomerTable data={results} /> : ( <p mt-4>No Results found</p>)}
     </div>
   );
 };

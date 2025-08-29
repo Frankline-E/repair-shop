@@ -1,8 +1,10 @@
-import { ilike, or } from 'drizzle-orm';
+import { ilike, or, sql } from 'drizzle-orm';
 
 import { db } from '@/database';
 import { customers } from '@/database/schema';
 
+
+// 
 
 export const getCustomerSearchResults = async(searchTerm: string) => {
   const results = await db.select()
@@ -13,12 +15,9 @@ export const getCustomerSearchResults = async(searchTerm: string) => {
         ilike(customers.lastName,   `%${searchTerm}%`),
         ilike(customers.email,      `%${searchTerm}%`),
         ilike(customers.phone,      `%${searchTerm}%`),
-        ilike(customers.address1,   `%${searchTerm}%`),
-        ilike(customers.address2,   `%${searchTerm}%`),
         ilike(customers.city,       `%${searchTerm}%`),
-        ilike(customers.state,      `%${searchTerm}%`),
         ilike(customers.zip,        `%${searchTerm}%`),
-        ilike(customers.notes,      `%${searchTerm}%`),
+        sql`lower(concat(${customers.firstName}, ' ', ${customers.lastName})) LIKE ${`%${searchTerm.toLocaleLowerCase().replace(' ', '%')}%`}`,
       )
     );
 
