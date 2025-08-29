@@ -14,8 +14,8 @@ User Stories for Repair Shop App
 11. [X] Tickets are either OPEN or COMPLETED
 12. [X] Tickets are assigned to specific employees
 13. [X] Users can have Employee, Manager, or Admin permissions
-14. [ ] All users can create and view tickets
-15. [ ] All users can create, edit and view customers
+14. [X] All users can create and view tickets
+15. [X] All users can create, edit and view customers
 16. [X] Employees can only edit their assigned tickets
 17. [X] Managers and Admins can view, edit, and delete all tickets
 18. [ ] Desktop mode is most important but the app should be usable on tablet devices as well.
