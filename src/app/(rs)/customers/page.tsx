@@ -25,7 +25,7 @@ const CustomersPage = async({searchParams}: CustomersPageProps) => {
   return (
     <div className='animate-appear'>
       <CustomerSearch />
-      {results.length ? <CustomerTable data={results} /> : ( <p mt-4>No Results found</p>)}
+      {results.length ? <CustomerTable data={results} /> : ( <p className='mt-4'>No Results found</p>)}
     </div>
   );
 };
