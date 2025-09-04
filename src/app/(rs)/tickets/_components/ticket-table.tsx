@@ -47,7 +47,7 @@ export const TicketTable = ({data}: Props) => {
   const searchParams = useSearchParams();
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [sorting, setSorting] = useState<SortingState>([{id: 'ticketDate', desc: false}]); // eslint-disable-line
+  const [sorting, setSorting] = useState<SortingState>([{id: 'ticketDate', desc: false}]);
 
   const columnHeadersArray: Array<keyof RowType> = ['ticketDate', 'title', 'tech', 'firstName', 'lastName', 'email', 'completed'];
   const columnHelper = createColumnHelper<RowType>();
@@ -101,6 +101,7 @@ export const TicketTable = ({data}: Props) => {
       pagination: { pageIndex, pageSize: 10 },
     },
     onColumnFiltersChange: setColumnFilters,
+    onSortingChange: setSorting,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getCoreRowModel(),
     getFilteredRowModel: getCoreRowModel(),
@@ -139,7 +140,7 @@ export const TicketTable = ({data}: Props) => {
                       </div>
                       {header.column.getCanFilter() ? (
                         <div className='grid place-content-center'>
-                          <Filter column={header.column} />
+                          <Filter column={header.column} filteredRows={table.getFilteredRowModel().rows.map(row => row.getValue(header.column.id))} />
                         </div>
                       ) : null}
                     </TableHead>

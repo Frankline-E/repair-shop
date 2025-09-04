@@ -19,20 +19,20 @@ import { DebouncedInput } from '@/components/react-table/debounced-input';
 
 
 type Props<T> = {
-  column: Column<T, unknown>
+  column: Column<T, unknown>,
+  filteredRows: string[] | string,
 };
 
 // interface ColumnMeta<TData extends RowData, TValue> {
 //   filterVariant?: 'text' | 'range' | 'select'
 // }
 
-export const Filter = <T,>({column}: Props<T>) => {
+export const Filter = <T,>({column, filteredRows}: Props<T>) => {
   const columnFilterValue = column.getFilterValue();
+  const uniqueFilteredValues = new Set(filteredRows);
 
-  //const rerender = useReducer(() => ({}), {})[1];
-  //const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-
-  const sortedUniqueValues = Array.from(column.getFacetedUniqueValues().keys()).sort()
+  const sortedUniqueValues = Array.from(uniqueFilteredValues).sort();
+  //const sortedUniqueValues = Array.from(column.getFacetedUniqueValues().keys()).sort()
   
   return (
     <>
@@ -48,7 +48,8 @@ export const Filter = <T,>({column}: Props<T>) => {
         list={column.id + 'list'}
         value={(columnFilterValue ?? '') as string} 
         onChange={(value) => column.setFilterValue(value)}
-        placeholder={`Search... (${[...column.getFacetedUniqueValues()].filter(arr => arr[0]).length})`}
+        placeholder={`Search... (${uniqueFilteredValues.size})`}
+        //placeholder={`Search... (${[...column.getFacetedUniqueValues()].filter(arr => arr[0]).length})`}
         className='w-full border shadow rounded bg-card'
       />
     </>
