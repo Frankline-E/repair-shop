@@ -1,6 +1,5 @@
 'use client';
 
-
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useKindeBrowserClient } from '@kinde-oss/kinde-auth-nextjs'
@@ -29,7 +28,7 @@ type CustomaFormProps = {
 };
 
 const  CustomerForm = ({ customer }: CustomaFormProps) => {
-  const { getPermission, getPermissions, isLoading } = useKindeBrowserClient();
+  const { getPermission, isLoading } = useKindeBrowserClient();
 
   const isManager = !isLoading && getPermission('manager')?.isGranted;
   // Alternatively!

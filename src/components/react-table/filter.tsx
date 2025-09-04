@@ -1,18 +1,18 @@
 import { 
-  useReducer,
-  useState,
+  // useReducer,
+  // useState,
 } from 'react';
 import {
   Column,
-  ColumnDef,
-  ColumnFiltersState,
-  RowData,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  // ColumnDef,
+  // ColumnFiltersState,
+  // RowData,
+  //flexRender,
+  // getCoreRowModel,
+  // getFilteredRowModel,
+  // getPaginationRowModel,
+  // getSortedRowModel,
+  // useReactTable,
 } from '@tanstack/react-table'
 
 import { DebouncedInput } from '@/components/react-table/debounced-input';
@@ -22,9 +22,9 @@ type Props<T> = {
   column: Column<T, unknown>
 };
 
-interface ColumnMeta<TData extends RowData, TValue> {
-  filterVariant?: 'text' | 'range' | 'select'
-}
+// interface ColumnMeta<TData extends RowData, TValue> {
+//   filterVariant?: 'text' | 'range' | 'select'
+// }
 
 export const Filter = <T,>({column}: Props<T>) => {
   const columnFilterValue = column.getFilterValue();

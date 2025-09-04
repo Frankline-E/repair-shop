@@ -8,7 +8,7 @@ import { getKindeServerSession } from '@kinde-oss/kinde-auth-nextjs/server';
 import { db } from '@/database';
 import { tickets } from '@/database/schema';
 import { actionClient } from '@/lib/safe-action';
-import { insertTicketSchema, type InsertTicketSchemaType, type SelectTicketSchemaType } from '@/zod-schemas/ticket.schema';
+import { insertTicketSchema, type InsertTicketSchemaType, } from '@/zod-schemas/ticket.schema';
 
 
 export const saveTicketAction = actionClient

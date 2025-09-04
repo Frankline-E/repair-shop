@@ -1,10 +1,10 @@
 import { NextRequest } from 'next/server';
 import { withAuth } from '@kinde-oss/kinde-auth-nextjs/server';
-import { isReactCompilerRequired } from 'next/dist/build/swc/generated-native';
+// import { isReactCompilerRequired } from 'next/dist/build/swc/generated-native';
 
 
 export default withAuth(
-  async function middleware(request: NextRequest) {
+  async function middleware(request: NextRequest) { // eslint-disable-line
     //console.log(request)
   },  {
     isReturnedToCurrentPage: true

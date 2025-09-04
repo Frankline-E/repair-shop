@@ -5,10 +5,10 @@ import {
   varchar, 
   boolean, 
   timestamp, 
-  integer, 
+  // integer, 
   text,
 } from 'drizzle-orm/pg-core';
-import { v7 as uuidv7 } from 'uuid';
+// import { v7 as uuidv7 } from 'uuid';
 import { relations } from 'drizzle-orm';
 
 

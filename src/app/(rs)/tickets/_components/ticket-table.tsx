@@ -1,7 +1,8 @@
 'use client'
 
 import { 
-  useState 
+  useState,
+  useMemo,
 } from 'react';
 import {
   createColumnHelper,
@@ -10,13 +11,13 @@ import {
   useReactTable,
   ColumnFiltersState,
   SortingState,
-  getPaginationRowModel,
-  getFilteredRowModel,
+  //getPaginationRowModel,
+  //getFilteredRowModel,
   getFacetedUniqueValues,
   getSortedRowModel,
 } from '@tanstack/react-table';
-import { useRouter } from 'next/navigation';
-import { CircleCheckIcon, CircleXIcon, ArrowUpDown, AArrowDown, AArrowUp, ArrowUp, ArrowDown } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { CircleCheckIcon, CircleXIcon, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 
 import {
   Table,
@@ -28,6 +29,8 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Filter } from '@/components/react-table/filter';
+
+import { usePolling } from '@/hooks/use-polling';
 
 //import type { SelectCustomerSchemaType } from '@/zod-schemas/customer.schema';
 import type { TicketSearchResultsType } from '@/lib/queries/ticket.queries/get-ticket-search-results';
@@ -41,11 +44,19 @@ type RowType = TicketSearchResultsType[0];
 
 export const TicketTable = ({data}: Props) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [sorting, setSorting] = useState<SortingState>([{id: 'ticketDate', desc: false}])
+  const [sorting, setSorting] = useState<SortingState>([{id: 'ticketDate', desc: false}]); // eslint-disable-line
 
   const columnHeadersArray: Array<keyof RowType> = ['ticketDate', 'title', 'tech', 'firstName', 'lastName', 'email', 'completed'];
   const columnHelper = createColumnHelper<RowType>();
+
+  usePolling(300000, searchParams.get('searchTerm'));
+  const pageIndex = useMemo(() => {
+    const page = searchParams.get('page');
+    return page ? parseInt(page) - 1 : 0;
+  }, [ searchParams ]);
 
   //const columns = [columnHelper.accessor('firstName', {header: 'First Name'})]
   const columns = columnHeadersArray.map((columnName) => {
@@ -87,9 +98,7 @@ export const TicketTable = ({data}: Props) => {
     state: {
       sorting,
       columnFilters,
-    },
-    initialState: {
-      pagination: { pageSize: 10 },
+      pagination: { pageIndex, pageSize: 10 },
     },
     onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
@@ -98,6 +107,21 @@ export const TicketTable = ({data}: Props) => {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getSortedRowModel: getSortedRowModel(),
   });
+
+  const handleNext = () => {
+    const newIndex = table.getState().pagination.pageIndex + 1;
+    table.setPageIndex(newIndex);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', (newIndex + 1).toString())
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
+  const handlePrevious = () => {
+    const newIndex = table.getState().pagination.pageIndex - 1;
+    table.setPageIndex(newIndex);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', (newIndex + 1).toString())
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <div className='mt-6'>
@@ -138,19 +162,24 @@ export const TicketTable = ({data}: Props) => {
         </Table>
       </div>
 
-      <div className='flex justify-between items-center p-2 py-3'>
-        <div className='flex basis-1/3 items-center'>
+      <div className='flex justify-between items-center p-2 py-3 gap-1 flex-wrap'>
+        <div className=''>
           <p className='whitespace-nowrap font-bold'>
             {`Page ${table.getState().pagination.pageIndex + 1} of ${table.getPageCount()}`} 
             &nbsp; &nbsp;
             {`[${table.getFilteredRowModel().rows.length} ${table.getFilteredRowModel().rows.length !== 1 ? 'total results' : 'result'}]`}
           </p>
         </div>
-        <div className='space-x-1'>
-          <Button variant='outline' onClick={() => table.resetSorting()}>Reset Sorting</Button>
-          <Button variant='outline' onClick={() => table.resetColumnFilters()}>Reset Filters</Button>
-          <Button variant='outline' onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>Previous</Button>
-          <Button variant='outline' onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>Next</Button>
+        <div className='flex flex-row gap-1'>
+          <div className='flex flex-row gap-1 flex-wrap'>
+            <Button variant='outline' onClick={ () => router.refresh() }>Refresh Data</Button>
+            <Button variant='outline' onClick={ () => table.resetSorting() }>Reset Sorting</Button>
+            <Button variant='outline' onClick={ () => table.resetColumnFilters() }>Reset Filters</Button>
+          </div>
+          <div className='flex flex-row gap-1'>
+            <Button variant='outline' onClick={ () => handlePrevious() } disabled={!table.getCanPreviousPage()}>Previous</Button>
+            <Button variant='outline' onClick={ () => handleNext() } disabled={!table.getCanNextPage()}>Next</Button>
+          </div>
         </div>
       </div>
     </div>
